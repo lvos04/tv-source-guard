@@ -111,7 +111,7 @@ const views = {
     await renderDesired(v);
     v.append(el("h3", {text: t("status")}),
       el("p", {class: "muted", text: `${t("onboarded")}: ${status.desired_channels.join(", ") || "-"} · ` +
-        `jobs: ${JSON.stringify(status.jobs)}`}),
+        `jobs: ${Object.entries(status.jobs || {}).map(([k, n]) => `${k} ${n}`).join(", ") || "-"}`}),
       el("details", {}, el("summary", {text: t("recent")}), el("pre", {text: status.recent_events.map(e => JSON.stringify(e)).join("\n")})));
   },
   async channels(v) {
@@ -250,7 +250,7 @@ function recTable(recs) {
 }
 
 function renderStart(out, r) {
-  out.replaceChildren(el("h3", {text: r.status}));
+  out.replaceChildren(el("h3", {text: r.status === "dry_run" ? t("dry") : r.status}));
   if (r.ambiguous?.length) out.append(el("p", {class: "ambiguous", text: t("ambiguous")}),
     ...r.ambiguous.map(a => el("p", {}, `“${a.input}”: `, a.options.map(o => el("button", {text: o.name,
       on: {click: async () => { await api("/auto/start", {body: {channels: [o.id], plan_mode: r.plan_mode}}); toast(o.name + " ✓"); }}})))));

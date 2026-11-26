@@ -46,6 +46,8 @@ def test_resolve_text_groups_and_intents(chans):
     assert {"npo1", "rtl4", "nponieuws"} <= ids
     assert r.intents == {"plan_mode": "record_all", "publish_to_jellyfin": True}
     assert not r.unknown
+    r = resolve_text("Zet NPO 1, RTL 4, NPO 2 en alle nieuwszenders erin en neem alles op", chans)
+    assert {"npo1", "npo2", "rtl4"} <= {x["channel_id"] for x in r.resolved} and not r.unknown
 
 
 def test_at5_aliases_are_not_other_broadcasters(chans):
