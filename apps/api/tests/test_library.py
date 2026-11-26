@@ -58,7 +58,7 @@ def test_ext_ok(tmp_path, ext):
     episode_paths(tmp_path, "Show", START, "T", ext)
 
 
-@pytest.mark.parametrize("ext", ["MP4", "mp 4", "mp456", ".mp4", "", "mp4/"])
+@pytest.mark.parametrize("ext", ["MP4", "mp 4", "mp4567", ".mp4", "", "mp4/"])
 def test_ext_invalid(tmp_path, ext):
     with pytest.raises(ValueError):
         episode_paths(tmp_path, "Show", START, "T", ext)
@@ -152,6 +152,24 @@ def test_episode_nfo_utf8(tmp_path):
     )
     assert path.read_bytes().decode("utf-8").startswith("<?xml")
     assert ElementTree.parse(path).getroot().findtext("title") == "Öpnames"
+
+
+def test_episode_nfo_strips_xml10_illegal_chars(tmp_path):
+    path = tmp_path / "ep.nfo"
+    write_episode_nfo(
+        path,
+        title="Afl. 3",
+        show_title=SHOW,
+        aired=START,
+        plot="Oude\x00EPG\x01tekst\x1b[31mrood",
+        season=2026,
+        episode=1,
+        unique_id="u",
+        channel_name="Leo TV",
+        runtime_minutes=None,
+        genres=[],
+    )
+    assert ElementTree.parse(path).getroot().findtext("plot") == "OudeEPGtekst[31mrood"
 
 
 def test_tvshow_nfo(tmp_path):

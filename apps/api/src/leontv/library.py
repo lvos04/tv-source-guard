@@ -10,6 +10,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 _EXT_RE = re.compile(r"^[a-z0-9]{1,5}$")
+_XML10_BAD_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 _UNSAFE_RE = re.compile(r'[\\/:*?"<>|]')
 _PARTIAL_NOTE = "(Gedeeltelijke opname.)"
 
@@ -63,7 +64,8 @@ def season_episode(start_local: datetime) -> tuple[int, int]:
 
 def _add(parent: ElementTree.Element, tag: str, text: str) -> ElementTree.Element:
     el = ElementTree.SubElement(parent, tag)
-    el.text = text
+    # XML 1.0 staat geen controltekens toe behalve tab, newline en cr
+    el.text = _XML10_BAD_RE.sub("", text)
     return el
 
 
