@@ -58,7 +58,7 @@ def parse_xmltv_time(value: str, default_tz: str = "Europe/Amsterdam") -> dateti
         tz = timezone(sign * timedelta(hours=int(m.group(8)), minutes=int(m.group(9))))
     else:
         tz = ZoneInfo(default_tz)
-    return dt.replace(tzinfo=tz).astimezone(datetime.UTC)
+    return dt.replace(tzinfo=tz).astimezone(timezone.utc)
 
 
 def _text(el) -> str | None:
@@ -200,6 +200,7 @@ def parse_xmltv(
 
     programmes: list[XmltvProgramme] = []
     for group in by_channel.values():
+        group.sort(key=lambda t: t[0])  # fill missing stop from next in time order
         for i, (start, stop, prog) in enumerate(group):
             if stop is None:
                 stop = group[i + 1][0] if i + 1 < len(group) else None
