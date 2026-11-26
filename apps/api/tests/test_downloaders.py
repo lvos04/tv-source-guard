@@ -19,9 +19,9 @@ SABNZBD_URL = "http://127.0.0.1:8080"
 QBIT_URL = "http://127.0.0.1:8081"
 
 INFO_DICT = b"d6:lengthi100e4:name1:xe"
-TORRENT = b"d8:announce22:http://example.com/ann3:info" + INFO_DICT + b"e"
+TORRENT = b"d8:announce22:http://example.com/ann4:info" + INFO_DICT + b"e"
 INFO2 = b"d4:name3:big10:piece_leni32768e6:pieces20:" + b"\x0a" * 20 + b"e"
-TORRENT2 = b"d8:announce1:xe3:info" + INFO2 + b"e"
+TORRENT2 = b"d8:announce1:xe4:info" + INFO2 + b"e"
 INFOHASH = hashlib.sha1(INFO_DICT).hexdigest()
 
 

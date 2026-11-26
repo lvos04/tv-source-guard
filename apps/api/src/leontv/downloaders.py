@@ -300,7 +300,7 @@ def _infohash_from_btih(value: str) -> str:
         return value.lower()
     if _BASE32.fullmatch(value):
         try:
-            decoded = base64.b32decode(value.upper() + "=" * (-len(value) % 8), validate=True)
+            decoded = base64.b32decode(value.upper() + "=" * (-len(value) % 8))
         except ValueError:
             raise ValueError("invalid base32 info hash") from None
         return decoded.hex()
@@ -316,7 +316,8 @@ def _bdecode(data: bytes, pos: int) -> tuple[Any, int]:
         if end == -1:
             raise ValueError("unterminated integer")
         text = data[pos + 1 : end]
-        if not text.isdigit():
+        digits = text[1:] if text.startswith(b"-") else text
+        if not digits.isdigit():
             raise ValueError("invalid bencode integer")
         return int(text), end + 1
     if token == b"l":
