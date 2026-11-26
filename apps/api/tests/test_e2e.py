@@ -260,6 +260,15 @@ def test_security_basics(settings):
     assert r.status_code == 400
     r = c.post("/api/v1/sources", json={"channel_id": "npo1", "type": "file", "url": "/etc/passwd"})
     assert r.status_code == 400
+    # tokens in a user source URL never come back in API output
+    r = c.post(
+        "/api/v1/sources",
+        json={"channel_id": "npo1", "type": "hls", "url": "http://127.0.0.1:9/live.m3u8?token=geheim123"},
+    )
+    assert r.status_code == 201, r.text
+    assert "geheim123" not in r.text
+    assert "geheim123" not in c.get("/api/v1/channels/npo1/sources").text
+    assert "geheim123" not in c.get("/api/v1/sources").text
     assert (
         c.post(
             "/api/v1/channels/npo1/record", content=b"x" * (2 << 20), headers={"Content-Type": "application/json"}
