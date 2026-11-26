@@ -273,15 +273,13 @@ class QbittorrentClient(_ClientBase):
 def torrent_infohash(data: bytes) -> str:
     if len(data) > MAX_TORRENT_BYTES:
         raise ValueError("torrent data too large")
-    try:
-        value, pos = _bdecode(data, 0)
-    except ValueError:
-        raise
+    value, pos = _bdecode(data, 0)
     if pos != len(data):
         raise ValueError("trailing data after bencoded value")
-    if not isinstance(value, dict) or not isinstance(value.get("info"), dict):
+    info = value.get(b"info") if isinstance(value, dict) else None
+    if not isinstance(info, dict):
         raise ValueError("not a valid torrent file")
-    return hashlib.sha1(_bencode(value["info"])).hexdigest()
+    return hashlib.sha1(_bencode(info), usedforsecurity=False).hexdigest()
 
 
 def magnet_infohash(uri: str) -> str:
