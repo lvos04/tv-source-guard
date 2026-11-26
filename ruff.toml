@@ -1,0 +1,11 @@
+line-length = 120
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "C4", "SIM", "RUF"]
+ignore = ["S101", "B008", "S608", "S104", "RUF001", "RUF002", "RUF003"]
+
+[lint.per-file-ignores]
+"apps/api/tests/*" = ["S105", "S106", "S107", "S108", "S603", "S607", "S310"]
+# fixed ffmpeg/ffprobe argv lists, never shell=True
+"apps/api/src/leontv/{probe,recorder,live,library,importer}.py" = ["S603", "S607"]
