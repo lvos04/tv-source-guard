@@ -108,11 +108,30 @@ def test_zero_length_programmes_skipped():
         'channel="a.example.com"><title>Zero</title></programme>'
         '<programme start="20260101220000 +0000" stop="20260101210000 +0000" '
         'channel="a.example.com"><title>Negative</title></programme>'
-        '<programme start="20260101230000 +0000" stop="20260101240000 +0000" '
+        '<programme start="20260101230000 +0000" stop="20260102000000 +0000" '
         'channel="a.example.com"><title>OK</title></programme>'
     )
     _, programmes = parse_xmltv(data)
     assert [p.title for p in programmes] == ["OK"]
+
+
+def test_missing_stop_fills_past_zero_length_programme():
+    # "Fill" has no stop and its immediate successor "Zero" is zero-length
+    # with the same start; "Fill" must take the next *later* start (OK's)
+    # instead of being dropped, and "OK" must survive.
+    data = _doc(
+        '<programme start="20260101210000 +0000" channel="a.example.com">'
+        "<title>Fill</title></programme>"
+        '<programme start="20260101210000 +0000" stop="20260101210000 +0000" '
+        'channel="a.example.com"><title>Zero</title></programme>'
+        '<programme start="20260101230000 +0000" stop="20260102000000 +0000" '
+        'channel="a.example.com"><title>OK</title></programme>'
+    )
+    _, programmes = parse_xmltv(data)
+    assert [(p.title, p.stop) for p in programmes] == [
+        ("Fill", datetime(2026, 1, 1, 23, 0, tzinfo=UTC)),
+        ("OK", datetime(2026, 1, 2, 0, 0, tzinfo=UTC)),
+    ]
 
 
 def test_episode_numbers():
@@ -126,20 +145,32 @@ def test_episode_numbers():
         '<programme start="20260101220000 +0000" stop="20260101230000 +0000" '
         'channel="a.example.com"><title>C</title>'
         '<episode-num system="xmltv_ns">2/3.5.</episode-num></programme>'
-        '<programme start="20260101230000 +0000" stop="20260101240000 +0000" '
-        'channel="a.example.com"><title>D</title>'
-        '<episode-num system="onscreen">S09E10</episode-num>'
-        '<episode-num system="xmltv_ns">0.1.</episode-num></programme>'
     )
     _, programmes = parse_xmltv(data)
-    # xmltv_ns is 0-based; "2.4." -> (3, 5); fraction "2/3.5." -> (3, 6);
-    # xmltv_ns takes precedence over onscreen.
-    assert [(p.season, p.episode) for p in programmes] == [
-        (3, 5),
-        (1, 5),
-        (3, 6),
-        (1, 2),
+    # xmltv_ns is 0-based; "2.4." -> (3, 5); fraction "2/3.5." -> (3, 6).
+    assert [(p.season, p.episode) for p in programmes] == [(3, 5), (1, 5), (3, 6)]
+
+
+def test_episode_numbers_missing_stop_precedence():
+    # D has no stop and a zero-length successor (C) with the same start;
+    # D must survive with its stop filled from the next later programme,
+    # and xmltv_ns "0.1." must take precedence over onscreen "S09E10".
+    data = _doc(
+        '<programme start="20260101230000 +0000" channel="a.example.com">'
+        "<title>D</title>"
+        '<episode-num system="onscreen">S09E10</episode-num>'
+        '<episode-num system="xmltv_ns">0.1.</episode-num></programme>'
+        '<programme start="20260101230000 +0000" stop="20260101230000 +0000" '
+        'channel="a.example.com"><title>C</title></programme>'
+        '<programme start="20260102000000 +0000" stop="20260102010000 +0000" '
+        'channel="a.example.com"><title>E</title></programme>'
+    )
+    _, programmes = parse_xmltv(data)
+    assert [(p.title, p.season, p.episode) for p in programmes] == [
+        ("D", 1, 2),
+        ("E", None, None),
     ]
+    assert programmes[0].stop == datetime(2026, 1, 2, 0, 0, tzinfo=UTC)
 
 
 def test_lang_nl_preferred():

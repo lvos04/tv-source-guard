@@ -200,13 +200,14 @@ def parse_xmltv(
 
     programmes: list[XmltvProgramme] = []
     for group in by_channel.values():
-        group.sort(key=lambda t: t[0])  # fill missing stop from next in time order
+        group.sort(key=lambda t: t[0])
         for i, (start, stop, prog) in enumerate(group):
             if stop is None:
-                stop = group[i + 1][0] if i + 1 < len(group) else None
-            if stop is None or stop <= start:
-                continue
-            prog.stop = stop
-            programmes.append(prog)
+                # Fill from the next later start; a same-start successor
+                # (e.g. a zero-length programme) is not a usable stop.
+                stop = next((s for s, _, _ in group[i + 1:] if s > start), None)
+            if stop is not None and stop > start:
+                prog.stop = stop
+                programmes.append(prog)
     programmes.sort(key=lambda p: (p.channel, p.start))
     return channels, programmes
