@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 import defusedxml.ElementTree as DefusedElementTree
@@ -28,14 +28,14 @@ class XmltvChannel:
 @dataclass
 class XmltvProgramme:
     channel: str
-    start: datetime          # aware, UTC
-    stop: datetime           # aware, UTC
+    start: datetime  # aware, UTC
+    stop: datetime  # aware, UTC
     title: str
     subtitle: str | None = None
     desc: str | None = None
     categories: list[str] = field(default_factory=list)
-    season: int | None = None    # 1-based
-    episode: int | None = None   # 1-based
+    season: int | None = None  # 1-based
+    episode: int | None = None  # 1-based
     icon: str | None = None
 
 
@@ -50,15 +50,19 @@ def parse_xmltv_time(value: str, default_tz: str = "Europe/Amsterdam") -> dateti
     if m is None:
         raise ValueError(f"invalid XMLTV time: {value!r}")
     dt = datetime(
-        int(m.group(1)), int(m.group(2)), int(m.group(3)),
-        int(m.group(4)), int(m.group(5)), int(m.group(6) or 0),
+        int(m.group(1)),
+        int(m.group(2)),
+        int(m.group(3)),
+        int(m.group(4)),
+        int(m.group(5)),
+        int(m.group(6) or 0),
     )
     if m.group(7):
         sign = 1 if m.group(7) == "+" else -1
         tz = timezone(sign * timedelta(hours=int(m.group(8)), minutes=int(m.group(9))))
     else:
         tz = ZoneInfo(default_tz)
-    return dt.replace(tzinfo=tz).astimezone(timezone.utc)
+    return dt.replace(tzinfo=tz).astimezone(UTC)
 
 
 def _text(el) -> str | None:
@@ -184,9 +188,7 @@ def parse_xmltv(
                     title=title,
                     subtitle=_localised(el.findall("sub-title") + el.findall("subtitle")),
                     desc=_localised(el.findall("desc")),
-                    categories=[
-                        t for t in (_text(c) for c in el.findall("category")) if t
-                    ],
+                    categories=[t for t in (_text(c) for c in el.findall("category")) if t],
                     season=season,
                     episode=episode,
                     icon=icon_el.get("src") if icon_el is not None else None,
@@ -205,7 +207,7 @@ def parse_xmltv(
             if stop is None:
                 # Fill from the next later start; a same-start successor
                 # (e.g. a zero-length programme) is not a usable stop.
-                stop = next((s for s, _, _ in group[i + 1:] if s > start), None)
+                stop = next((s for s, _, _ in group[i + 1 :] if s > start), None)
             if stop is not None and stop > start:
                 prog.stop = stop
                 programmes.append(prog)

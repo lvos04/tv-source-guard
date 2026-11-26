@@ -5,7 +5,6 @@ import hashlib
 
 import httpx
 import pytest
-
 from leontv.downloaders import (
     DownloadError,
     DownloadStatus,
@@ -44,7 +43,10 @@ def make_sabnzbd(queue_slots=(), history_slots=(), **kwargs):
 
 def make_qbit(transport, save_path=None):
     return QbittorrentClient(
-        QBIT_URL, "user", "secret-pass", save_path=save_path,
+        QBIT_URL,
+        "user",
+        "secret-pass",
+        save_path=save_path,
         client=httpx.Client(transport=transport),
     )
 
@@ -113,9 +115,7 @@ def test_add_nzb_custom_category():
 
 
 def test_add_nzb_rejects_failure():
-    transport = httpx.MockTransport(
-        lambda request: httpx.Response(200, json={"status": False, "error": "bad"})
-    )
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, json={"status": False, "error": "bad"}))
     client = SabnzbdClient(SABNZBD_URL, "k", client=httpx.Client(transport=transport))
     with pytest.raises(DownloadError):
         client.add_nzb("a.nzb", b"x")
@@ -134,7 +134,7 @@ def test_status_queue_downloading():
 
 def test_status_queue_queued():
     slots = [{"nzo_id": "SABnzbd_nzo_1", "status": "Queued", "percentage": 0}]
-    client, calls = make_sabnzbd(queue_slots=slots)
+    client, _calls = make_sabnzbd(queue_slots=slots)
     status = client.status("SABnzbd_nzo_1")
     assert status.state == "queued"
     assert status.progress == 0.0
@@ -206,9 +206,7 @@ def test_qbit_add_magnet():
 
 
 def test_qbit_add_403_relogs_once():
-    transport, logins, add_calls = make_qbit_transport(
-        add_responses=[(403, ""), (200, "Ok.")]
-    )
+    transport, logins, add_calls = make_qbit_transport(add_responses=[(403, ""), (200, "Ok.")])
     client = make_qbit(transport)
     assert client.add_torrent("show.torrent", TORRENT) == INFOHASH
     assert len(logins) == 2
@@ -228,9 +226,7 @@ def test_qbit_login_failure_raises_without_leaking_password():
     ["uploading", "stalledUP", "pausedUP", "stoppedUP", "queuedUP", "checkingUP", "forcedUP"],
 )
 def test_qbit_status_completed(state):
-    transport, _logins, _add_calls = make_qbit_transport(
-        status_items=[torrent_item(state, 1.0, "/data/ep.mkv")]
-    )
+    transport, _logins, _add_calls = make_qbit_transport(status_items=[torrent_item(state, 1.0, "/data/ep.mkv")])
     status = make_qbit(transport).status(INFOHASH.upper())
     assert status.state == "completed"
     assert status.path == "/data/ep.mkv"
@@ -246,9 +242,7 @@ def test_qbit_status_failed(state):
 
 
 def test_qbit_status_downloading():
-    transport, _logins, _add_calls = make_qbit_transport(
-        status_items=[torrent_item("downloading", 0.25)]
-    )
+    transport, _logins, _add_calls = make_qbit_transport(status_items=[torrent_item("downloading", 0.25)])
     status = make_qbit(transport).status(INFOHASH)
     assert status.state == "downloading"
     assert status.progress == pytest.approx(0.25)
@@ -337,9 +331,7 @@ def test_invalid_base_url(base_url):
 
 
 def test_download_error_does_not_contain_api_key():
-    transport = httpx.MockTransport(
-        lambda request: httpx.Response(200, json={"status": False, "error": "bad apikey"})
-    )
+    transport = httpx.MockTransport(lambda request: httpx.Response(200, json={"status": False, "error": "bad apikey"}))
     client = SabnzbdClient(SABNZBD_URL, "TOP-SECRET-KEY", client=httpx.Client(transport=transport))
     with pytest.raises(DownloadError) as excinfo:
         client.add_nzb("a.nzb", b"payload")
@@ -361,9 +353,7 @@ def test_redirects_not_followed():
         seen.append(request.url.path)
         return httpx.Response(302, headers={"Location": "http://127.0.0.1:1/elsewhere"})
 
-    client = SabnzbdClient(
-        SABNZBD_URL, "k", client=httpx.Client(transport=httpx.MockTransport(handler))
-    )
+    client = SabnzbdClient(SABNZBD_URL, "k", client=httpx.Client(transport=httpx.MockTransport(handler)))
     with pytest.raises(DownloadError):
         client.status("SABnzbd_nzo_1")
     assert seen == ["/api"]

@@ -208,9 +208,7 @@ class QbittorrentClient(_ClientBase):
         return infohash
 
     def _post_torrent(self, **kwargs: Any) -> None:
-        status_code, body = self._authenticated_request(
-            "POST", "/api/v2/torrents/add", **kwargs
-        )
+        status_code, body = self._authenticated_request("POST", "/api/v2/torrents/add", **kwargs)
         if status_code != 200 or body.strip() != b"Ok.":
             raise DownloadError("qBittorrent rejected the torrent")
 
@@ -255,9 +253,7 @@ class QbittorrentClient(_ClientBase):
             raise DownloadError("qBittorrent login failed")
         self._authenticated = True
 
-    def _authenticated_request(
-        self, method: str, path: str, **kwargs: Any
-    ) -> tuple[int, bytes]:
+    def _authenticated_request(self, method: str, path: str, **kwargs: Any) -> tuple[int, bytes]:
         if not self._authenticated:
             self._login()
         status_code, body = self._request(method, path, **kwargs)

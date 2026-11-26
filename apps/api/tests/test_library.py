@@ -4,7 +4,6 @@ from datetime import datetime
 from xml.etree import ElementTree
 
 import pytest
-
 from leontv.library import (
     episode_paths,
     safe_name,
@@ -174,9 +173,7 @@ def test_episode_nfo_strips_xml10_illegal_chars(tmp_path):
 
 def test_tvshow_nfo(tmp_path):
     show_dir = tmp_path / SHOW
-    nfo = write_tvshow_nfo(
-        show_dir, title=SHOW, plot="Een dagshow.", genres=["Talk"], unique_id="leon-1"
-    )
+    nfo = write_tvshow_nfo(show_dir, title=SHOW, plot="Een dagshow.", genres=["Talk"], unique_id="leon-1")
     assert nfo == show_dir / "tvshow.nfo"
     root = ElementTree.parse(nfo).getroot()
     assert root.tag == "tvshow"

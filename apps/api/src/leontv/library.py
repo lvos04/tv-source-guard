@@ -33,9 +33,7 @@ def safe_name(value: str, max_len: int = 120) -> str:
     return value
 
 
-def episode_paths(
-    root: Path, show_title: str, start_local: datetime, title: str, ext: str
-) -> EpisodePaths:
+def episode_paths(root: Path, show_title: str, start_local: datetime, title: str, ext: str) -> EpisodePaths:
     if not _EXT_RE.fullmatch(ext):
         raise ValueError(f"ongeldige extensie: {ext!r}")
     show = safe_name(show_title)
@@ -55,10 +53,7 @@ def episode_paths(
 def season_episode(start_local: datetime) -> tuple[int, int]:
     return (
         start_local.year,
-        int(
-            f"{start_local.month:02d}{start_local.day:02d}"
-            f"{start_local.hour:02d}{start_local.minute:02d}"
-        ),
+        int(f"{start_local.month:02d}{start_local.day:02d}{start_local.hour:02d}{start_local.minute:02d}"),
     )
 
 
@@ -114,9 +109,7 @@ def write_episode_nfo(
     _atomic_write(path, root)
 
 
-def write_tvshow_nfo(
-    show_dir: Path, *, title: str, plot: str | None, genres: list[str], unique_id: str
-) -> Path:
+def write_tvshow_nfo(show_dir: Path, *, title: str, plot: str | None, genres: list[str], unique_id: str) -> Path:
     nfo = show_dir / "tvshow.nfo"
     if nfo.exists():
         return nfo

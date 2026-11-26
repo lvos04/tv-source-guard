@@ -1,19 +1,16 @@
 """Tests for leontv.xmltv (synthetic XML only, no network)."""
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
-
+from defusedxml import DefusedXmlException
 from leontv.xmltv import parse_xmltv, parse_xmltv_time
 
-UTC = timezone.utc
+UTC = UTC
 
 
 def _doc(programmes: str, channels: str = "") -> bytes:
-    return (
-        '<?xml version="1.0" encoding="UTF-8"?>'
-        f'<tv generator-info="test">{channels}{programmes}</tv>'
-    ).encode()
+    return (f'<?xml version="1.0" encoding="UTF-8"?><tv generator-info="test">{channels}{programmes}</tv>').encode()
 
 
 def test_basic_parse():
@@ -21,7 +18,7 @@ def test_basic_parse():
         channels=(
             '<channel id="one.example.com">'
             '<display-name lang="nl">Een</display-name>'
-            '<display-name>One</display-name>'
+            "<display-name>One</display-name>"
             '<icon src="https://example.com/one.png"/>'
             "</channel>"
         ),
@@ -29,7 +26,7 @@ def test_basic_parse():
             '<programme start="20260101200000 +0000" stop="20260101210000 +0000" '
             'channel="one.example.com">'
             "<title>First</title>"
-            '<sub-title>Sub EN</sub-title>'
+            "<sub-title>Sub EN</sub-title>"
             '<sub-title lang="nl">Sub NL</sub-title>'
             '<desc lang="nl">Beschrijving</desc>'
             "<category>Drama</category><category>Thriller</category>"
@@ -182,7 +179,7 @@ def test_lang_nl_preferred():
         "<sub-title>First sub</sub-title>"
         '<sub-title lang="nl">Tweede sub</sub-title>'
         "<desc>First desc</desc>"
-        "<desc lang=\"nl\">Nederlandse omschrijving</desc>"
+        '<desc lang="nl">Nederlandse omschrijving</desc>'
         "</programme>"
     )
     _, programmes = parse_xmltv(data)
@@ -241,5 +238,5 @@ def test_doctype_with_entities_rejected():
         b'<tv><programme start="20260101200000 +0000" stop="20260101210000 +0000" '
         b'channel="a.example.com"><title>&x;</title></programme></tv>'
     )
-    with pytest.raises(Exception):
+    with pytest.raises(DefusedXmlException):
         parse_xmltv(data)
