@@ -16,7 +16,7 @@ Maak twee datasets, eigenaar `apps` (568:568):
 
 | Veld | Waarde |
 |------|--------|
-| Image repository / tag | `ghcr.io/lvos04/tv-source-guard` / versietag (bij voorkeur met digest) |
+| Image repository / tag | `ghcr.io/lvos04/tv-source-guard` / `0.1.0` (digest `sha256:d3ecbd0f51bb6f0467b047362e43b0924de385da4ccfa59fefe0d346872eac71`, openbaar) |
 | Container entrypoint / command | leeg laten (image start `leontv serve`) |
 | Timezone | tijdzone van de NAS (bijv. `Europe/Amsterdam`) |
 | Environment | niets verplicht. Optioneel: `LEONTV_PUBLIC_BASE_URL=http://<nas>:30470` (voor M3U-links) |

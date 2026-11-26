@@ -17,7 +17,7 @@ install:
 image:
   repository: ghcr.io/lvos04/tv-source-guard
   tag: "0.1.0"
-  digest: null  # nog geen release-image gebouwd en gepubliceerd
+  digest: "sha256:d3ecbd0f51bb6f0467b047362e43b0924de385da4ccfa59fefe0d346872eac71"  # release v0.1.0
 custom_app:
   storage:
     - name: appdata
@@ -128,9 +128,7 @@ compatibility:
   ix_app_min_version: "1.2.0"
 provenance:
   source_repo: https://github.com/lvos04/tv-source-guard
-  source_commit: null
+  source_commit: "7794e367f6e7003cb13129e81803bb80a6667f14"
   upstream_repo: null
   license: GPL-3.0
-accepted_findings:
-  - code: digest_pending_release
-    reden_nl: Er is nog geen release-image gepubliceerd; de release-CI vult de digest in vóór installatie.
+accepted_findings: []
