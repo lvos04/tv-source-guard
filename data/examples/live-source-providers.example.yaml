@@ -1,0 +1,30 @@
+# Kopieer naar /appdata/config/live-source-providers.yaml. Er worden GEEN bronnen meegeleverd: vul alleen bronnen in
+# waarvoor je zelf toegang en rechten hebt. Providers die uit dit bestand verdwijnen, worden uitgeschakeld.
+live_source_providers:
+  - name: eigen-m3u
+    type: m3u_list
+    url: https://iptv.example.com/mijn-lijst.m3u?token=${MIJN_IPTV_TOKEN}
+    trust: 0.8
+  - name: lokale-lijst
+    type: m3u_list
+    path: /appdata/config/zenders.m3u
+  - name: hdhomerun
+    type: local_tuner_registry
+    lineup_url: http://hdhomerun.example.lan/lineup.json
+  - name: satip
+    type: satip_scan
+    host: satip.example.lan
+    channels:
+      - {name: NPO 1 HD, epg_id: npo1.nl, tune: "src=1&freq=11523&pol=h&msys=dvbs2&sr=22000&pids=0,17,5010,5011"}
+  - name: ontvanger
+    type: enigma2_channel_list
+    host: vuplus.example.lan
+    stream_port: 8001
+  - name: zoek-api
+    type: custom_http_search_api
+    url: https://zoek.example.com/api/search
+    api_key: ${MIJN_IPTV_TOKEN}
+  - name: capture
+    type: capture_devices
+    devices:
+      - {name: HDMI-capture, channel_id: npo-1, device: /dev/video0, audio_device: "hw:1,0"}

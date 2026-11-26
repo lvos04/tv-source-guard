@@ -1,0 +1,31 @@
+# Kopieer naar /appdata/config/settings.yaml. Alle sleutels zijn optioneel; onbekende sleutels worden geweigerd.
+# Geheimen alleen als verwijzing ${NAAM}; waarden in /appdata/config/secrets.yaml (0600).
+timezone: Europe/Amsterdam
+public_base_url: http://nas.example.lan:30470   # basis voor links in M3U/XMLTV
+recording_pre_padding_s: 60
+recording_post_padding_s: 120
+max_concurrent_recordings: 4
+max_concurrent_live: 2
+storage_budget_gb: 500        # 0 = alleen min_free_gb bewaken
+min_free_gb: 20
+discovery_min_score: 0.5
+source_retire_failures: 5
+allow_private_networks: true  # LAN-tuners, SAT>IP en Enigma2 staan meestal in het LAN
+epg_sources:
+  - /appdata/config/epg/gids.xml
+#  - https://epg.example.com/eigen-gids.xml
+epg_refresh_hours: 6
+sabnzbd:
+  url: http://sabnzbd.example.lan:8080
+  api_key: ${SABNZBD_API_KEY}
+  category: leontv              # eigen categorie; Leon TV wijzigt de clientinstellingen nooit
+  path_map: {/downloads/complete/leontv: /appdata/downloads/leontv}
+qbittorrent:
+  url: http://qbittorrent.example.lan:8081
+  username: leontv
+  password: ${QBIT_PASSWORD}
+  category: leontv
+  path_map: {/downloads/leontv: /appdata/downloads/leontv}
+jellyfin:
+  url: http://jellyfin.example.lan:8096
+  api_key: ${JELLYFIN_API_KEY}

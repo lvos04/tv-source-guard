@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leon TV</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Naar inhoud</a>
+<header>
+  <h1>Leon TV</h1>
+  <nav aria-label="Hoofdmenu" id="nav">
+    <button data-view="start" data-t="nav_start">Start</button>
+    <button data-view="channels" data-t="nav_channels">Zenders</button>
+    <button data-view="recordings" data-t="nav_recordings">Opnames</button>
+    <button data-view="media" data-t="nav_media">Bibliotheek</button>
+    <button data-view="imports" data-t="nav_imports">Import</button>
+    <button data-view="sources" data-t="nav_sources">Bronnen</button>
+    <button data-view="jellyfin" data-t="nav_jellyfin">Jellyfin</button>
+  </nav>
+  <div class="tools">
+    <button id="lang" aria-label="Taal / language">EN</button>
+    <button id="logout" data-t="logout">Afmelden</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <section id="login" hidden>
+    <h2 data-t="login_title">Aanmelden</h2>
+    <p data-t="login_help">Plak het beheertoken (te vinden in /appdata/config/admin_token of via <code>leontv admin-token</code>) of een API-token.</p>
+    <form id="login-form">
+      <label for="token" data-t="token">Token</label>
+      <input id="token" type="password" autocomplete="current-password" required>
+      <button type="submit" data-t="login">Aanmelden</button>
+    </form>
+  </section>
+  <section id="view" aria-live="polite"></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

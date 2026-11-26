@@ -48,6 +48,7 @@ def init_engine(url: str) -> Engine:
         kw["connect_args"] = {"check_same_thread": False, "timeout": 30}
     _engine = create_engine(url, future=True, **kw)
     if url.startswith("sqlite"):
+
         @event.listens_for(_engine, "connect")
         def _pragmas(conn, _):
             cur = conn.cursor()
@@ -55,6 +56,7 @@ def init_engine(url: str) -> Engine:
             cur.execute("PRAGMA foreign_keys=ON")
             cur.execute("PRAGMA busy_timeout=30000")
             cur.close()
+
     _Session = sessionmaker(_engine, expire_on_commit=False)
     return _engine
 

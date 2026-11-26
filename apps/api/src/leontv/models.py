@@ -74,7 +74,9 @@ class Source(TimestampMixin, Base):
     priority: Mapped[int] = mapped_column(Integer, default=0)
     enabled: Mapped[bool] = mapped_column(Boolean, default=True)
     legal_risk_flag: Mapped[str] = mapped_column(String(10), default="unknown")  # user-set: low|medium|high|unknown
-    health_status: Mapped[str] = mapped_column(String(20), default="unverified")  # unverified|healthy|degraded|down|retired
+    health_status: Mapped[str] = mapped_column(
+        String(20), default="unverified"
+    )  # unverified|healthy|degraded|down|retired
     last_checked_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
     last_success_at: Mapped[datetime | None] = mapped_column(UTCDateTime)
     last_failure_at: Mapped[datetime | None] = mapped_column(UTCDateTime)

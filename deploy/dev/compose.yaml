@@ -1,0 +1,11 @@
+# Local development only (TrueNAS installs use the Custom App form, see deploy/truenas/CUSTOM_APP.md).
+services:
+  leon-tv:
+    build: {context: ../.., dockerfile: deploy/allinone/Dockerfile}
+    ports: ["30470:30470"]
+    volumes: ["../../var:/appdata"]
+    environment: {LEONTV_TIMEZONE: Europe/Amsterdam}
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]

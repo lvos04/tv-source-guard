@@ -89,8 +89,17 @@ class Settings:
         return self.config_dir / "secrets.yaml"
 
     def ensure_dirs(self) -> None:
-        for d in (self.config_dir, self.recordings_dir, self.imports_dir, self.live_dir, self.tmp_dir,
-                  self.downloads_dir, self.logs_dir, self.config_dir / "epg", self.config_dir / "import"):
+        for d in (
+            self.config_dir,
+            self.recordings_dir,
+            self.imports_dir,
+            self.live_dir,
+            self.tmp_dir,
+            self.downloads_dir,
+            self.logs_dir,
+            self.config_dir / "epg",
+            self.config_dir / "import",
+        ):
             d.mkdir(parents=True, exist_ok=True)
 
     # ---- secrets -----------------------------------------------------------------------------------
@@ -109,7 +118,7 @@ class Settings:
     def secret_values(self) -> list[str]:
         """Every known secret value, for log redaction."""
         vals = [str(v) for v in _load_secrets(self.secrets_file).values() if v]
-        for section in (self.sabnzbd, self.qbittorrent, self.jellyfin, self.integrations):
+        for section in (self.sabnzbd, self.qbittorrent, self.jellyfin, self.integrations, self.ai):
             for k, v in section.items():
                 if any(s in k for s in ("key", "password", "token", "secret")) and v:
                     vals.append(self.secret(v))

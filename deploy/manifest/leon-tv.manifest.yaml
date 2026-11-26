@@ -1,0 +1,136 @@
+# Manifest (manifeststandaard v1, platformcontract 1.3 §9). Installatie als standaard TrueNAS Custom App:
+# één image, poort 30470 (VOORSTEL: nog niet in de poortlijst van het platformcontract), opslag /appdata en
+# /appdata/media (bibliotheek die Jellyfin alleen-lezen koppelt). Tuners (/dev/dvb, /dev/video*) zijn optioneel en
+# worden met de hand toegevoegd via Edit (deploy/truenas/CUSTOM_APP.md); daarom is devices hier leeg.
+manifest_version: "1"
+app_id: leon-tv
+name: Leon TV Source Architect
+owner_repo: lvos04/tv-source-guard
+category: media
+description_nl: >-
+  Lokale tv-app: zoekt zelf ingestelde bronnen per zender, test ze met FFprobe, kiest een primaire bron met
+  terugvalbronnen, neemt op volgens een zenderplan uit XMLTV en archiveert opnames met NFO en afbeeldingen voor
+  Jellyfin. Levert live-HLS, M3U en XMLTV op het LAN. Bevat geen externe bronnen.
+version: "0.1.0"
+install:
+  method: custom_app
+image:
+  repository: ghcr.io/lvos04/tv-source-guard
+  tag: "0.1.0"
+  digest: null  # nog geen release-image gebouwd en gepubliceerd
+custom_app:
+  storage:
+    - name: appdata
+      type: host_path
+      host_path: {param: appdata_path}
+    - name: media
+      type: host_path
+      host_path: {param: media_path}
+  env: []
+  resources:
+    cpus: 2
+    memory_mib: 1024
+  gpu: none
+  run_as:
+    mode: image_default  # image draait als 568:568
+  timezone: {param: timezone}
+  restart_policy: unless-stopped
+  portal:
+    port: web
+    scheme: http
+    path: /
+    name: Leon TV
+parameters:
+  - name: host_port
+    type: port
+    source: default
+    default: 30470
+    required: true
+    description_nl: Hostpoort; voorstel 30470 (eerste vrije na jelly-leon 30460), de Hub controleert op conflicten.
+  - name: appdata_path
+    type: path
+    source: dataset_picker
+    dataset_role: leon_tv_appdata
+    required: true
+    description_nl: Dataset voor /appdata (database, instellingen, geheimen, tijdelijke segmenten, logboek).
+  - name: media_path
+    type: path
+    source: dataset_picker
+    dataset_role: leon_tv_media
+    required: true
+    description_nl: Dataset voor /appdata/media (opnames en imports in Jellyfin-indeling); Jellyfin koppelt die alleen-lezen.
+  - name: timezone
+    type: timezone
+    source: wizard
+    required: true
+    description_nl: Tijdzone van de NAS (EPG en opnamevensters).
+storage:
+  - name: appdata
+    mount: /appdata
+    kind: data
+    required_dataset_role: leon_tv_appdata
+    description_nl: SQLite-database, config/settings.yaml, config/secrets.yaml (0600), admin_token, cache en logs.
+  - name: media
+    mount: /appdata/media
+    kind: media
+    required_dataset_role: leon_tv_media
+    description_nl: Bibliotheek recordings/ en imports/ met NFO, poster en fanart.
+network:
+  ports:
+    - name: web
+      container_port: 30470
+      host_port: {param: host_port}
+      protocol: tcp
+      purpose_nl: UI, API, live-HLS, M3U en XMLTV voor Jellyfin
+  host_network: false
+  host_network_reason: null
+privileges:
+  privileged: false
+  cap_add: []
+  devices: []
+  gpu: none
+privilege_reason: null
+healthcheck:
+  type: http
+  path: /readyz
+  port: web
+  interval_s: 30
+  timeout_s: 8
+  start_period_s: 60
+  monitor: {pad: /readyz, verwachte_status: 200, timeout_s: 8, interval_s: 60}
+  retries: 3
+backup:
+  db_export:
+    method: sqlite_backup
+    description_nl: SQLite in WAL-modus; maak een dataset-snapshot of stop de app voor een kopie van config/leontv.db.
+  snapshot_datasets: [appdata]
+  rpo: P1D
+  rto: PT2H
+dependencies:
+  - app_id: jelly-leon
+    kind: optional
+    reason_nl: Afspelen via M3U-tuner + XMLTV-gids en de bibliotheekmap; zonder Jellyfin werkt opnemen gewoon.
+sso: none
+risk:
+  install: R2
+  update: R2
+  uninstall: R2
+upgrade:
+  migrations: false
+  tag_only_rollback_safe: false
+  notes_nl: Schema wordt bij de start aangemaakt (create_all); terug naar een oudere tag alleen na snapshot-herstel.
+decisions_required: []
+docs: [I00-tv-source-guard]  # nieuw document-id (voorstel): deploy/truenas/CUSTOM_APP.md in tv-source-guard
+validation_status: unvalidated
+compatibility:
+  truenas_min_version: "24.10.2.2"
+  truenas_max_version: null
+  ix_app_min_version: "1.2.0"
+provenance:
+  source_repo: https://github.com/lvos04/tv-source-guard
+  source_commit: null
+  upstream_repo: null
+  license: GPL-3.0
+accepted_findings:
+  - code: digest_pending_release
+    reden_nl: Er is nog geen release-image gepubliceerd; de release-CI vult de digest in vóór installatie.
