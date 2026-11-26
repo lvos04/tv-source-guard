@@ -1,0 +1,462 @@
+[
+  {
+    "id": "npo1",
+    "name": "NPO 1",
+    "aliases": ["npo een", "nederland 1", "ned1", "npo1"],
+    "tags": ["public"],
+    "category": "public",
+    "epg_id": "npo1",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "npo2",
+    "name": "NPO 2",
+    "aliases": ["npo twee", "npo two", "nederland 2", "ned2", "npo2"],
+    "tags": ["public"],
+    "category": "public",
+    "epg_id": "npo2",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "npo3",
+    "name": "NPO 3",
+    "aliases": ["npo drie", "npo three", "nederland 3", "ned3", "npo3"],
+    "tags": ["public"],
+    "category": "public",
+    "epg_id": "npo3",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "npo1extra",
+    "name": "NPO 1 Extra",
+    "aliases": ["npo1 extra"],
+    "tags": ["public"],
+    "category": "public",
+    "epg_id": "npo1extra",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "npo2extra",
+    "name": "NPO 2 Extra",
+    "aliases": ["npo2 extra"],
+    "tags": ["public"],
+    "category": "public",
+    "epg_id": "npo2extra",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "nponieuws",
+    "name": "NPO Nieuws",
+    "aliases": ["nponieuws"],
+    "tags": ["news"],
+    "category": "news",
+    "epg_id": "nponieuws",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "npopolitiek",
+    "name": "NPO Politiek",
+    "aliases": ["npopolitiek", "npo politiek en nieuws"],
+    "tags": ["news"],
+    "category": "news",
+    "epg_id": "npopolitiek",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "npozappxtra",
+    "name": "NPO Zapp Xtra",
+    "aliases": ["npozappxtra"],
+    "tags": ["kids"],
+    "category": "kids",
+    "epg_id": "npozappxtra",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rtl4",
+    "name": "RTL 4",
+    "aliases": ["rtl4"],
+    "tags": ["commercial"],
+    "category": "commercial",
+    "epg_id": "rtl4",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rtl5",
+    "name": "RTL 5",
+    "aliases": ["rtl5"],
+    "tags": ["commercial"],
+    "category": "commercial",
+    "epg_id": "rtl5",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rtl7",
+    "name": "RTL 7",
+    "aliases": ["rtl7"],
+    "tags": ["commercial"],
+    "category": "commercial",
+    "epg_id": "rtl7",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rtl8",
+    "name": "RTL 8",
+    "aliases": ["rtl8"],
+    "tags": ["commercial"],
+    "category": "commercial",
+    "epg_id": "rtl8",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rtlz",
+    "name": "RTL Z",
+    "aliases": ["rtlz"],
+    "tags": ["commercial", "news"],
+    "category": "commercial",
+    "epg_id": "rtlz",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "sbs6",
+    "name": "SBS6",
+    "aliases": ["sbs six"],
+    "tags": ["commercial"],
+    "category": "commercial",
+    "epg_id": "sbs6",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "net5",
+    "name": "Net5",
+    "aliases": ["net vijf"],
+    "tags": ["commercial"],
+    "category": "commercial",
+    "epg_id": "net5",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "veronica",
+    "name": "Veronica",
+    "aliases": ["ver"],
+    "tags": ["commercial"],
+    "category": "commercial",
+    "epg_id": "veronica",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "sbs9",
+    "name": "SBS9",
+    "aliases": ["sbs negen"],
+    "tags": ["commercial"],
+    "category": "commercial",
+    "epg_id": "sbs9",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "ziggosport",
+    "name": "Ziggo Sport",
+    "aliases": ["ziggosport"],
+    "tags": ["sports"],
+    "category": "sports",
+    "epg_id": "ziggosport",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "espn",
+    "name": "ESPN",
+    "aliases": ["espn usa"],
+    "tags": ["sports"],
+    "category": "sports",
+    "epg_id": "espn",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "eurosport1",
+    "name": "Eurosport 1",
+    "aliases": ["eurosport1"],
+    "tags": ["sports"],
+    "category": "sports",
+    "epg_id": "eurosport1",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "eurosport2",
+    "name": "Eurosport 2",
+    "aliases": ["eurosport2"],
+    "tags": ["sports"],
+    "category": "sports",
+    "epg_id": "eurosport2",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "comedycentral",
+    "name": "Comedy Central",
+    "aliases": ["comedycentral"],
+    "tags": ["entertainment"],
+    "category": "entertainment",
+    "epg_id": "comedycentral",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "discoverychannel",
+    "name": "Discovery Channel",
+    "aliases": ["discovery"],
+    "tags": ["documentary"],
+    "category": "documentary",
+    "epg_id": "discoverychannel",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "nationalgeographic",
+    "name": "National Geographic",
+    "aliases": ["nat geo", "natgeo"],
+    "tags": ["documentary"],
+    "category": "documentary",
+    "epg_id": "nationalgeographic",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "tlc",
+    "name": "TLC",
+    "aliases": ["the learning channel"],
+    "tags": ["entertainment"],
+    "category": "entertainment",
+    "epg_id": "tlc",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "nickelodeon",
+    "name": "Nickelodeon",
+    "aliases": ["nick"],
+    "tags": ["kids"],
+    "category": "kids",
+    "epg_id": "nickelodeon",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "disneychannel",
+    "name": "Disney Channel",
+    "aliases": ["disney"],
+    "tags": ["kids"],
+    "category": "kids",
+    "epg_id": "disneychannel",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "disneyjunior",
+    "name": "Disney Junior",
+    "aliases": ["disneyjunior"],
+    "tags": ["kids"],
+    "category": "kids",
+    "epg_id": "disneyjunior",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "cartoonnetwork",
+    "name": "Cartoon Network",
+    "aliases": ["cartoonnetwork", "cartoon"],
+    "tags": ["kids"],
+    "category": "kids",
+    "epg_id": "cartoonnetwork",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "xite",
+    "name": "Xite",
+    "aliases": [],
+    "tags": ["kids"],
+    "category": "kids",
+    "epg_id": "xite",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "24kitchen",
+    "name": "24Kitchen",
+    "aliases": ["24 kitchen"],
+    "tags": ["entertainment"],
+    "category": "entertainment",
+    "epg_id": "24kitchen",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "nh",
+    "name": "NH",
+    "aliases": ["omroep nh", "omroep noord-holland"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "nh",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "at5",
+    "name": "AT5",
+    "aliases": ["avrotros", "amsterdam"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "at5",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "omroepbrabant",
+    "name": "Omroep Brabant",
+    "aliases": ["brabant"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "omroepbrabant",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "l1",
+    "name": "L1",
+    "aliases": ["omroep limburg", "limburg"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "l1",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rijnmond",
+    "name": "Rijnmond",
+    "aliases": ["omroep rijnmond", "omroep max", "omroep rotterdam", "max"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "rijnmond",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "omroepwest",
+    "name": "Omroep West",
+    "aliases": ["west"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "omroepwest",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rtvutrecht",
+    "name": "RTV Utrecht",
+    "aliases": ["omroep utrecht", "utrecht"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "rtvutrecht",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "omroepgelderland",
+    "name": "Omroep Gelderland",
+    "aliases": ["gelderland"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "omroepgelderland",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "omroepflevoland",
+    "name": "Omroep Flevoland",
+    "aliases": ["flevoland"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "omroepflevoland",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rtvoost",
+    "name": "RTV Oost",
+    "aliases": ["omroep twente", "twente"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "rtvoost",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rtvnoord",
+    "name": "RTV Noord",
+    "aliases": ["omroep groningen", "groningen"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "rtvnoord",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "omropfrysland",
+    "name": "Omrop Fryslân",
+    "aliases": ["omroep frysland", "fryslan"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "omropfrysland",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "rtvdrenthe",
+    "name": "RTV Drenthe",
+    "aliases": ["omroep drenthe", "drenthe"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "rtvdrenthe",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "omroepzeeland",
+    "name": "Omroep Zeeland",
+    "aliases": ["zeeland"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "omroepzeeland",
+    "language": "nl",
+    "country": "NL"
+  },
+  {
+    "id": "bvn",
+    "name": "BVN",
+    "aliases": ["belgisch videonetwerk", "belgian video network"],
+    "tags": ["regional", "news"],
+    "category": "regional",
+    "epg_id": "bvn",
+    "language": "nl",
+    "country": "NL"
+  }
+]
