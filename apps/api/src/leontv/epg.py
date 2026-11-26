@@ -101,6 +101,7 @@ def import_programmes(db: Session, mapping: dict[str, str], progs: list[XmltvPro
     db.flush()
     return {
         "channels": len(per_channel),
+        "programmes": added + updated,
         "added": added,
         "updated": updated,
         "removed": removed,

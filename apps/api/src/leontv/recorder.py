@@ -374,7 +374,17 @@ class Recorder:
         elif action in {"stop", "cancel"}:
             with session_scope() as db:
                 job = db.get(RecordingJob, job_id)
-                job.end_at = min(job.end_at, utcnow())  # stop = finish now and keep what we have
+                now = utcnow()
+                if job.end_at - now > timedelta(seconds=GAP_TOLERANCE_S):  # early stop stays visible as a gap
+                    job.gaps = [
+                        {
+                            "from": now.isoformat(),
+                            "to": job.end_at.isoformat(),
+                            "seconds": round((job.end_at - now).total_seconds()),
+                            "reason": "stopped",
+                        }
+                    ]
+                job.end_at = min(job.end_at, now)  # stop = finish now and keep what we have
             t.stop_ev.set()
         else:
             raise ValueError("action must be pause|resume|stop|cancel")
@@ -400,6 +410,7 @@ class Recorder:
             job.status = "finalizing"
             segs = [sg for sg in job.segments or [] if Path(sg["path"]).exists() and Path(sg["path"]).stat().st_size]
             gaps = compute_gaps(job.start_at, job.end_at, job.segments or [])
+            gaps += [g for g in job.gaps or [] if g.get("reason") == "stopped"]
             completeness = "complete" if not gaps else "partial"
             job.gaps, job.completeness = gaps, completeness
             profile, title, channel_id = job.quality_profile, job.title, job.channel_id

@@ -53,8 +53,11 @@ def init_db(settings: Settings) -> None:
     from . import models  # noqa: F401 - register tables
 
     Base.metadata.create_all(engine())  # shortcut: create_all + additive migrations; Alembic when schema changes
+    from .channels import seed_channels
+
     with session_scope() as db:
         init_search(db)
+        seed_channels(db, settings.config_dir / "channels.json")  # idempotent; UI works before the scheduler runs
 
 
 def create_app(settings: Settings | None = None, start_scheduler: bool = True) -> FastAPI:

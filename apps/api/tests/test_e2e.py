@@ -156,7 +156,7 @@ def test_full_flow(settings, hls):
         mf = db.get(MediaFile, job["media_id"])
         mf.air_date = mf.air_date - timedelta(days=30)
     r = c2.post("/api/v1/retention/run", params={"dry_run": True}).json()
-    assert job["media_id"] in [d["id"] for d in r["deleted"]] and path.exists()
+    assert job["media_id"] in [d["media_id"] for d in r["would_delete"]] and path.exists()
     r = c2.post("/api/v1/retention/run", params={"dry_run": False}).json()
     assert not path.exists()
     c2.post("/api/v1/live-source-providers/1/test")

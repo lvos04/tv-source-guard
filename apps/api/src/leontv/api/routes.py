@@ -47,8 +47,8 @@ from ..security import Principal, authenticate, hash_token, redact, require, sig
 
 router = APIRouter(prefix="/api/v1")
 stream_router = APIRouter()
-VIEW, REC, ADMIN = require("viewer"), require("recorder"), require("admin")
-VIEW_Q = require("viewer", allow_query=True)
+VIEW, REC, ADMIN = Depends(require("viewer")), Depends(require("recorder")), Depends(require("admin"))
+VIEW_Q = Depends(require("viewer", allow_query=True))
 SOURCE_TYPES = {"hls", "http_ts", "dvb", "satip", "enigma2", "capture", "file", "custom"}
 _ID = r"^[a-z0-9][a-z0-9_-]{0,63}$"
 
